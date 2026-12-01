@@ -2,20 +2,19 @@
 % General Design History File Document
 % ------------------------------------------------------------------------------
 \newcommand{\stdDhf}{Design History File Document}
-\newcommand{\stdDhfTitle}[1]{#1}
 
 \newcommand{\stdDhfAbstract}[1]{%
   #1 is a controlled item in the \Gls{dhf}.  This document describes the
   selected design history content, the evidence it contains, and the review state
   required before it is used as part of the medical device software lifecycle
-  record.  After verification, #1 is retained in the \Gls{company} \Gls{dms}.
+  record.  \stdRecordRetention
 }%
 
 % ------------------------------------------------------------------------------
 % Standard Design Review document generator command.
 % ------------------------------------------------------------------------------
 \newcommand{\stdDhfDoc}[1]{%
-  \stdAutoDocLayout{\stdDhfTitle{#1}}%
+  \stdAutoDocLayout{#1}%
                    {\stdDhfAbstract{#1}}%
                    {\dhfDocDir/main.tex}%
 }%
