@@ -4,19 +4,26 @@
 \input{\stdPhrasesDir/terms.tex}%
 
 % ------------------------------------------------------------------------------
-% Generic phrases used by document types.
+% Phrases for the document type named by the report bridge. A report defines
+% \autodocDocType before project-directories.tex is input. Reports that name
+% no type still load every document type, which is how Amber behaves until
+% its bridge names tool-test.
 % ------------------------------------------------------------------------------
-\input{\codeReviewDir/standard-phrases.tex}%
-\input{\designReviewDir/standard-phrases.tex}%
-\input{\techPlanDir/standard-phrases.tex}%
-\input{\techReportDir/standard-phrases.tex}%
-\input{\testPlanDir/standard-phrases.tex}%
-\input{\testRecordDir/standard-phrases.tex}%
-\input{\testReportDir/standard-phrases.tex}%
-\input{\toolTestDir/standard-phrases.tex}%
-\input{\unitTestDir/standard-phrases.tex}%
-\input{\verTestDir/standard-phrases.tex}%
-\input{\dhfDocDir/standard-phrases.tex}%
+\ifdefined\autodocDocType
+  \input{\boilerplateDir/\autodocDocType/standard-phrases.tex}%
+\else
+  \input{\codeReviewDir/standard-phrases.tex}%
+  \input{\designReviewDir/standard-phrases.tex}%
+  \input{\techPlanDir/standard-phrases.tex}%
+  \input{\techReportDir/standard-phrases.tex}%
+  \input{\testPlanDir/standard-phrases.tex}%
+  \input{\testRecordDir/standard-phrases.tex}%
+  \input{\testReportDir/standard-phrases.tex}%
+  \input{\toolTestDir/standard-phrases.tex}%
+  \input{\unitTestDir/standard-phrases.tex}%
+  \input{\verTestDir/standard-phrases.tex}%
+  \input{\dhfDocDir/standard-phrases.tex}%
+\fi
 
 % ------------------------------------------------------------------------------
 % Standard AutoDoc Layout.
