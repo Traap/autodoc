@@ -4,194 +4,77 @@
   \tlcTitlePageAndTableOfContents
   {Document Header and Footer Design}
   {\autodocDepartmentName}
-  {This document describes the design used by the Automated Documentation
-    Framework to produce consistent headers and footers for all documents. The
-    header and footer reserve layout space for the \gls{company} logo,
-    document title, document number, document date, and other fields required by
-    the \gls{qms}. The implementation details describe the steps needed to
-    satisfy the design objectives.}
+  {This document describes the header used by autodoc reports. tlc-article
+    finds the report data files. Autodoc copies the report's version fields
+    onto that class header. The \gls{company} logo, title, status, date, and
+    version are the fields the class prints.}
 
 % -------------------------------------------------------------------------- }}}
-% {{{ File names
+% {{{ Class hook
 
-\section{File names}
-This section defines the symbolic names used by the directory tree and matrices.
-The file symbols identify the document customization files, and the superscript
-symbols identify where each file is located. Defining these terms first keeps
-the later transformation rules compact and repeatable while supporting
-\gls{configuration-identification}.
+\section{Class hook}
+\texttt{tlc-article.cls} reads two files from the report directory while the
+class loads. The build's working directory is that report directory.
+\texttt{kpsewhich} resolves \texttt{data/additional-layout.tex} from
+\texttt{amber/report}. It does not resolve that name from any other directory.
+\texttt{daryn/report} has no \texttt{data/additional-layout.tex} today. When
+that file exists, the class loads it by the same rule.
 
-\tlcVspace\
-
-\begin{description}
-  \item[\fa] = additional-layout.tex
-  \item[\fb] = header-footer.tex
-  \item[\fc] = logo.png
-  \item[\fd] = version.tex
-\end{description}
+\tlcVspace
 
 \begin{description}
-  \item[\ra] = \raName
-  \item[\rb] = \rbName
-  \item[\rc] = \rcName
-  \item[\rd] = \rdName
-  \item[\re] = autoheaderfooter
+  \item[data/additional-layout.tex]
+    Read first. A report uses this file to reach autodoc.
+  \item[data/header-footer.tex]
+    Read after \texttt{data/additional-layout.tex}. When the file exists,
+    the class inputs it instead of calling its default header. The class
+    looks for \texttt{data/logo} and \texttt{data/version.csv}.
 \end{description}
 
 % -------------------------------------------------------------------------- }}}
-% {{{ Directory Structure
+% {{{ Bridge
 
-\section{Directory Structure}
-This section defines the \gls{document-structure} used to resolve reusable
-header and footer assets. Each report can provide local data files, reports
-inside \texttt{project-core} can also inherit shared data files, and all reports
-can fall back to autoheaderfooter defaults. Given the directory structure below,
-transform matrix \ref{tab:src} to matrix \ref{tab:dst}.
-
-\tlcVspace\
-
-\dirtree{%
-.1 repo-root.
-.2 autoheaderfooter~\re.
-.3 data.
-.4 \faName~\fea.
-.4 \fbName~\feb.
-.4 \fcName~\fec.
-.4 \fdName~\fed.
-.2 project-report~\ra.
-.3 data.
-.4 \faName~\faa.
-.4 \fbName~\fab.
-.4 \fcName~\fac.
-.4 \fdName~\fad.
-.2 project-core.
-.3 reports.
-.4 shared.
-.5 data.
-.6 \faName~\fba.
-.6 \fbName~\fbb.
-.6 \fcName~\fbc.
-.6 \fdName~\fbd.
-.4 test-report.
-.5 data.
-.6 \faName~\fca.
-.6 \fbName~\fcb.
-.6 \fcName~\fcc.
-.6 \fdName~\fcd.
-.4 verification-report.
-.5 data.
-.6 \faName~\fda.
-.6 \fbName~\fdb.
-.6 \fcName~\fdc.
-.6 \fdName~\fdd.
-}
+\section{Autodoc bridge}
+Amber's \texttt{data/additional-layout.tex} turns glossaries on, reads
+\texttt{AUTODOCPATH} into the autodoc directory command, and inputs
+\texttt{boilerplate/data/additional-layout.tex} and
+\texttt{boilerplate/project-directories.tex}. The report body then calls the
+tool-validation document command. A Daryn report uses that same bridge. The
+class does not search a shared directory or an autoheaderfooter directory.
 
 % -------------------------------------------------------------------------- }}}
-% {{{ Source and Transformed Matrix
+% {{{ Header fields
 
-\section{Source Matrix}
-This section maps the directory tree to a compact matrix form. Each row
-represents a \gls{report} or shared/default data location, and each column
-represents one file type. The symbols in this matrix are source inputs before
-inheritance and fallback rules are applied.
+\section{Header fields}
+\texttt{boilerplate/data/header-footer.tex} inputs the report's
+\texttt{data/version.tex}, copies those commands onto the class fields, and
+calls the class header. The class owns the placement, the rules, and the head
+height. Reports do not install a second page style.
 
-\tlcVspace\
-
-\begin{table}[ht]
-  \begin{center}
-    \begin{tabular}{l|c|c|c|c}
-              & \fa  & \fb  & \fc  & \fd  \\ \hline
-      \raName & \faa & \fab & \fac & \fad \\ \hline
-      \rbName & \fba & \fbb & \fbc & \fbd \\ \hline
-      \rcName & \fca & \fcb & \fcc & \fcd \\ \hline
-      \rdName & \fda & \fdb & \fdc & \fdd \\ \hline
-    \end{tabular}
-    \caption{Source Matrix}\label{tab:src}
-  \end{center}
-\end{table}
-
-\section{Transformed Matrix}
-This section shows the matrix after the composition rules are applied. Each
-\gls{report} output cell lists the files that participate in the resolved value
-for that report and file type. The \rbName\ row is marked \nota\ because shared
-files are inputs to report-specific compositions, not a standalone report
-output.
-
-\tlcVspace\
-
-\begin{table}[ht]
-  \begin{center}
-    \begin{tabular}{l|c|c|c|c}
-              & \fa   & \fb   & \fc   & \fd   \\ \hline
-      \raName & \faaa & \faab & \faac & \faad \\ \hline
-      \rbName & \nota & \notb & \notc & \notd \\ \hline
-      \rcName & \fcca & \fccb & \fccc & \fccd \\ \hline
-      \rdName & \fdda & \fddb & \fddc & \fddd \\ \hline
-    \end{tabular}
-    \caption{Transformed Matrix}\label{tab:dst}
-  \end{center}
-\end{table}
-
-% -------------------------------------------------------------------------- }}}
-% {{{ Transformation Explained
-
-\section{Transformation Explained}
-
-This section explains how the source matrix is converted into the transformed
-matrix. The same rule is applied independently to each file type, so
-\faName, \fbName, \fcName, and \fdName\ each compose with the matching shared
-and default file when those files are applicable.
-
-\tlcVspace\
-
-Each report-specific data file is resolved by looking first in the report's
-local data folder, then in the shared report data folder when the report belongs
-to \texttt{project-core}, and finally in the autoheaderfooter defaults. This is
-a \gls{configuration-management} rule for document layout inputs. The \raName\
-\gls{report} is outside \texttt{project-core}, so its local files compose
-directly with autoheaderfooter defaults. The \rbName\ row is not transformed
-into a standalone output because shared files only participate in other reports'
-compositions.
-
-\tlcVspace\
-
-Using \faName=\fdda~ as the example, one can trace the potential path from the
-\rdName\ report file, to the shared report file, to the autoheaderfooter default
-file. The \faName~ file specializes customizations that are shared by documents.
-Similarly, \fdName~ represents the header and footer for each document. The
-\gls{design-verification} goal is to define it once and reuse it across
-reports.
-
-\section{Example \rdName~ report using a composite \fdName}
-\subsection{Default Version Information}
-
-This example follows the \rdName\ report's \fdName\ cell in the transformed
-matrix. The example is representative because it includes all three levels:
-report-local data, shared report data, and the autoheaderfooter default.
-
-\tlcVspace\
-
-\faName~ has an initial implementation that is consistent with the default
-layout provided by tlc-article. The header and footer use the following
-placement rules to complete the document layout specification.
+\tlcVspace
 
 \begin{description}
-  \item[lhead] The company logo is written to the left-side header.
-  \item[chead] The document title is written to the center header.
-  \item[rhead] The document status, date, and version is written to the right
-    side of the header.
-  \item[lfoot] The institution name is written to the left-side footer.
-  \item[cfoot] Permission for use is written to the center footer.
-  \item[rfoot] Page \# of Pages \# is written to the right-side footer.
+  \item[Left header] The logo the class resolved. A report with no
+    \texttt{data/logo.png} uses \texttt{boilerplate/data/logo.png} in that
+    same slot.
+  \item[Center header] The document title.
+  \item[Right header] Status, date, and version with its revision.
+  \item[Left footer] Institution.
+  \item[Center footer] Permission for use.
+  \item[Right footer] Page number and the last page number.
 \end{description}
 
-\subsection{\fdName}
-This subsection identifies the version and status fields that flow into
-\fdName. The default implementation reuses attributes known to tlc-article, and
-report-specific files override only the values that need to differ for a
-particular \gls{report}.
+\tlcVspace
 
-\tlcVspace\
+The class default reads \texttt{data/version.csv}. An autodoc report has
+\texttt{data/version.tex} instead. The header file teaches the class version
+command to print the tex fields, including when the csv file is absent. There
+is no document-number slot.
+
+\section{Field values}
+These are the values this report's \texttt{data/version.tex} supplies.
+
+\tlcVspace
 
 \begin{description}
   \item[hfVersion] \hfVersion
@@ -199,22 +82,6 @@ particular \gls{report}.
   \item[hfStatus] \hfStatus
   \item[hfInstitution] \hfInstitution
   \item[hfPermission] \hfPermission
-\end{description}
-
-\subsection{Composition}
-This subsection lists the include order for the \fddd\ composition. Reading the
-chain from local to default shows which file has the final opportunity to
-specialize each value and which file provides the baseline when no override is
-present.
-
-\tlcVspace\
-
-Given \fddd:
-\begin{description}
-  \item[\fdd] includes \fbd~ first and overrides hfVersion.
-  \item[\fbd] includes \fed~ first and may override hfDate and hfStatus.
-  \item[\fed] defines defaults for hfVersion, hfDate, hfStatus,
-    hfInstitution, and hfPermission.
 \end{description}
 
 % -------------------------------------------------------------------------- }}}
