@@ -26,3 +26,6 @@ test-output/
 *.synctex.gz
 *.toc
 *.xwm
+.env
+.env.local
+/worktrees/
