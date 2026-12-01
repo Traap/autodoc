@@ -25,6 +25,19 @@
   }%
 }%
 
+% The class resolves \tlc@logoFile after this file and before the header.
+% A report logo wins. Otherwise name the autodoc logo, extension included,
+% so that resolution records the same file the header prints.
+\let\autodocLogoName\tlc@logoFile
+\def\autodocLogoSeen{0}%
+\IfFileExists{\autodocLogoName}{\def\autodocLogoSeen{1}}{}%
+\@for\autodocLogoExt:=\Gin@extensions\do{%
+  \IfFileExists{\autodocLogoName\autodocLogoExt}{\def\autodocLogoSeen{1}}{}%
+}%
+\ifnum\autodocLogoSeen=0
+  \edef\tlc@logoFile{\bLogo}%
+\fi
+
 % ------------------------------------------------------------------------------
 % We want our header and footer to remain consistent with table of contents that
 % span multiple pages.  Set table of contents depth.   The standard is three and

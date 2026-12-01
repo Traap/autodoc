@@ -1,6 +1,7 @@
 % Fill the tlc-article header. The class owns fancyhdr: logo, title,
 % version block, institution, permission, page count, rules, and head height.
-% This file only supplies the values a report stored in data/version.tex.
+% additional-layout names the logo before the class resolves it.
+% This file supplies the values a report stored in data/version.tex.
 \input{data/version.tex}%
 
 \renewcommand{\tlc@version}{\hfVersion\hfRevision}%
@@ -11,29 +12,12 @@
 
 % The class prints these fields only when data/version.csv exists.
 % Autodoc reports define the same fields in data/version.tex.
+% The institution and the permission sentence each get a width. The class
+% page number stays in the right slot, which \useRuler writes next.
 \renewcommand{\useVersionFile}{%
   \fancyhead[R]{\tiny \tlc@status \\ \tlc@date \\ \tlc@version}%
-  \fancyfoot[L]{\tiny \tlc@institution}%
-  \fancyfoot[C]{\tiny \tlc@permission}%
+  \fancyfoot[L]{\tiny\parbox[b]{0.24\textwidth}{\raggedright\tlc@institution}}%
+  \fancyfoot[C]{\tiny\parbox[b]{0.46\textwidth}{\centering\tlc@permission}}%
 }%
-
-% A report with no local logo uses the autodoc logo in the class's
-% left-header slot. v1.2.43 resolves that name inside \useLogoFile.
-% v1.2.44 resolves it earlier and records the result in \tlc@logoReady.
-\newif\ifautodocLocalLogo
-\IfFileExists{\tlc@logoFile}{\autodocLocalLogotrue}{}%
-\IfFileExists{\tlc@logoFile.png}{\autodocLocalLogotrue}{}%
-\IfFileExists{\tlc@logoFile.pdf}{\autodocLocalLogotrue}{}%
-\IfFileExists{\tlc@logoFile.jpg}{\autodocLocalLogotrue}{}%
-\ifautodocLocalLogo\else
-  \ifdefined\bLogo
-    \IfFileExists{\bLogo}{%
-      \renewcommand{\tlc@logoFile}{\bLogo}%
-      \ifdefined\tlc@logoReadytrue
-        \tlc@logoReadytrue
-      \fi
-    }{}%
-  \fi
-\fi
 
 \useDefaultHeaderFooter

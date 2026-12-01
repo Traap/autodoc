@@ -26,21 +26,22 @@ that file exists, the class loads it by the same rule.
   \item[data/additional-layout.tex]
     Read first. A report uses this file to reach autodoc.
   \item[data/header-footer.tex]
-    Read after \texttt{data/additional-layout.tex}. When the file exists,
+    Read after the class resolves \texttt{data/logo}. When the file exists,
     the class inputs it instead of calling its default header. The class
-    looks for \texttt{data/logo} and \texttt{data/version.csv}.
+    looks for \texttt{data/version.csv} when it prints the version block.
 \end{description}
 
 % -------------------------------------------------------------------------- }}}
 % {{{ Bridge
 
 \section{Autodoc bridge}
-Amber's \texttt{data/additional-layout.tex} turns glossaries on, reads
-\texttt{AUTODOCPATH} into the autodoc directory command, and inputs
-\texttt{boilerplate/data/additional-layout.tex} and
-\texttt{boilerplate/project-directories.tex}. The report body then calls the
-tool-validation document command. A Daryn report uses that same bridge. The
-class does not search a shared directory or an autoheaderfooter directory.
+Amber's \texttt{data/additional-layout.tex} turns glossaries on.
+It reads \texttt{AUTODOCPATH} into the autodoc directory command.
+It inputs \texttt{boilerplate/data/additional-layout.tex}.
+It inputs \texttt{boilerplate/project-directories.tex}.
+The report body then calls the tool-validation document command.
+A Daryn report uses that same bridge.
+The class does not search a shared directory or an autoheaderfooter directory.
 
 % -------------------------------------------------------------------------- }}}
 % {{{ Header fields
@@ -54,9 +55,9 @@ height. Reports do not install a second page style.
 \tlcVspace
 
 \begin{description}
-  \item[Left header] The logo the class resolved. A report with no
-    \texttt{data/logo.png} uses \texttt{boilerplate/data/logo.png} in that
-    same slot.
+  \item[Left header] The logo the class resolved.
+    \texttt{additional-layout.tex} names
+    \texttt{boilerplate/\allowbreak data/\allowbreak logo.png} when the report has no local logo.
   \item[Center header] The document title.
   \item[Right header] Status, date, and version with its revision.
   \item[Left footer] Institution.
