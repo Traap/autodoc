@@ -1,30 +1,31 @@
-% Header applied to all documents.
+% Fill the tlc-article header. The class owns fancyhdr: logo, title,
+% version block, institution, permission, page count, rules, and head height.
+% This file only supplies the values a report stored in data/version.tex.
 \input{data/version.tex}%
 
-% Count header and footer in the text block.
-% \autodocHeaderFooterGeometry%
+\renewcommand{\tlc@version}{\hfVersion\hfRevision}%
+\renewcommand{\tlc@date}{\hfDate}%
+\renewcommand{\tlc@status}{\hfStatus}%
+\renewcommand{\tlc@institution}{\hfInstitution}%
+\renewcommand{\tlc@permission}{\hfPermission}%
 
-% Clear header and footer.
-\fancyhf{}%
-
-% Header applied to this document.
-\lhead{\useLogo}%
-\chead{\thetitle}%
-\rhead{%
-  \tiny{%
-    \hfStatus\\%
-    \hfDate\\%
-    \hfVersion\hfRevision%
- }%
+% The class prints these fields only when data/version.csv exists.
+% Autodoc reports define the same fields in data/version.tex.
+\renewcommand{\useVersionFile}{%
+  \fancyhead[R]{\tiny \tlc@status \\ \tlc@date \\ \tlc@version}%
+  \fancyfoot[L]{\tiny \tlc@institution}%
+  \fancyfoot[C]{\tiny \tlc@permission}%
 }%
-\renewcommand{\headrulewidth}{\autodocHeaderFooterHeadRuleWidth}%
-\renewcommand{\footrulewidth}{\autodocHeaderFooterFootRuleWidth}%
 
-% Adjust header and footer heights.
-\setlength\headheight{\autodocHeaderFooterHeadHeight}%
-\setlength\footskip{\autodocHeaderFooterFootSkip}%
+% The class resolves data/logo before this file is read. A report with no
+% local logo uses the autodoc logo in the class's left-header slot.
+\ifdefined\bLogo
+  \iftlc@logoReady\else
+    \IfFileExists{\bLogo}{%
+      \renewcommand{\tlc@logoFile}{\bLogo}%
+      \tlc@logoReadytrue
+    }{}%
+  \fi
+\fi
 
-% Footer applied to this document.
-\cfoot{\tiny{\hfPermission}}%
-\lfoot{\tiny{\hfInstitution}}%
-\rfoot{\tiny{Page \thepage~of~\pageref{LastPage}}}%
+\useDefaultHeaderFooter
