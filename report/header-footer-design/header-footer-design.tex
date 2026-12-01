@@ -26,9 +26,9 @@ that file exists, the class loads it by the same rule.
   \item[data/additional-layout.tex]
     Read first. A report uses this file to reach autodoc.
   \item[data/header-footer.tex]
-    Read after the class resolves \texttt{data/logo} and
-    \texttt{data/version.csv}. When the file exists, the class inputs it
-    instead of calling its default header.
+    Read after \texttt{data/additional-layout.tex}. When the file exists,
+    the class inputs it instead of calling its default header. The class
+    looks for \texttt{data/logo} and \texttt{data/version.csv}.
 \end{description}
 
 % -------------------------------------------------------------------------- }}}

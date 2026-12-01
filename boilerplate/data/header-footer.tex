@@ -17,13 +17,21 @@
   \fancyfoot[C]{\tiny \tlc@permission}%
 }%
 
-% The class resolves data/logo before this file is read. A report with no
-% local logo uses the autodoc logo in the class's left-header slot.
-\ifdefined\bLogo
-  \iftlc@logoReady\else
+% A report with no local logo uses the autodoc logo in the class's
+% left-header slot. v1.2.43 resolves that name inside \useLogoFile.
+% v1.2.44 resolves it earlier and records the result in \tlc@logoReady.
+\newif\ifautodocLocalLogo
+\IfFileExists{\tlc@logoFile}{\autodocLocalLogotrue}{}%
+\IfFileExists{\tlc@logoFile.png}{\autodocLocalLogotrue}{}%
+\IfFileExists{\tlc@logoFile.pdf}{\autodocLocalLogotrue}{}%
+\IfFileExists{\tlc@logoFile.jpg}{\autodocLocalLogotrue}{}%
+\ifautodocLocalLogo\else
+  \ifdefined\bLogo
     \IfFileExists{\bLogo}{%
       \renewcommand{\tlc@logoFile}{\bLogo}%
-      \tlc@logoReadytrue
+      \ifdefined\tlc@logoReadytrue
+        \tlc@logoReadytrue
+      \fi
     }{}%
   \fi
 \fi
