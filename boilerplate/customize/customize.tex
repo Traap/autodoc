@@ -16,7 +16,7 @@
 % -------------------------------------------------------------------------- }}}
 % {{{ Your company name and confidential statement.
 
-\newcommand{\autodocCompanyName}{Amce Corporation}%
+\newcommand{\autodocCompanyName}{Company Name}%
 \newcommand{\autodocConfidential}{Confidential Document}%
 \newcommand{\autodocDepartmentName}{Department Name}%
 
@@ -28,7 +28,7 @@
 \newcommand{\autodocHeaderFooterDocNum}{Document number: }%
 \newcommand{\autodocHeaderFooterInstitution}{\autodocCompanyName~\autodocConfidential}%
 \newcommand{\autodocHeaderFooterOrigin}{Department Location}%
-\newcommand{\autodocHeaderFooterPermission}{\autodocDepartmentName}%
+\newcommand{\autodocHeaderFooterPermission}{This document is maintained in the document control system. Confirm the current revision before use.}%
 \newcommand{\autodocHeaderFooterRevise}{Revision: }%
 \newcommand{\autodocHeaderFooterRevision}{[A]}%
 \newcommand{\autodocHeaderFooterStatus}{FINAL}%
@@ -37,7 +37,8 @@
 \newcommand{\autodocHeaderFooterHeadRuleWidth}{0.1pt}%
 \newcommand{\autodocHeaderFooterFootRuleWidth}{0.1pt}%
 
-\newcommand{\autodocHeaderFooterHeadHeight}{41.99376pt}%
+% tlc-article \useRuler sets this same head height for the class header.
+\newcommand{\autodocHeaderFooterHeadHeight}{34.0pt}%
 \newcommand{\autodocHeaderFooterFootSkip}{27.5003pt}%
 
 % -------------------------------------------------------------------------- }}}
@@ -54,33 +55,12 @@
 }]{company}{COMPANY}{\autodocCompanyName}%
 
 \newacronym[description={%
- Verification and Validation Plan defines is a plan.
-}]{vvp}{VVO}{Verification and Validation Plan}%
-
-\newacronym[description={%
- JAMA Soft is a requirement and test management software.
-}]{jama}{JAMA}{JAMA Soft}%
-
-\newacronym[description={%
- Software Systems Report is a report.
-}]{ssr}{ssr}{Software Systems Report}%
+ The plan that defines verification and validation for a software product.
+}]{vvp}{VVP}{Verification and Validation Plan}%
 
 % -------------------------------------------------------------------------- }}}
 % {{{ Definitions
 
-\docTerm{foobarbaz}{foo bar baz}{%
-   Foo is to bar as bar is to baz.  Baz is to bar as bar is to Foo.
-}%
-
-\docTerm{installer-vss}{installer-vss}{%
-  Installer is a software-only utility that is used to install and configure
-  software into an operating system environment.
-}%
-
-\docTerm{device-uploader}{device uploader}{%
- Device Uploader is software application that uploades new binary images to an
- embeded targer.
-}%
-
+% A report adds its own terms from data/additional-layout.tex.
 
 % -------------------------------------------------------------------------- }}}
